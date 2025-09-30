@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">calculatorKortyshko</string>
+    <string name="act_add">Add</string>
+    <string name="act_sub">Sub</string>
+    <string name="act_mul">Mul</string>
+    <string name="act_div">Div</string>
+    <string name="info_result">Result</string>
+    <string name="info_value_a">Value A:</string>
+    <string name="info_value_b">Value B:</string>
+</resources>
