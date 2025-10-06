@@ -11,12 +11,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.view.View;
 
-
-
-
-
 public class MainActivity extends AppCompatActivity {
-
     EditText ta;
     EditText tb;
     TextView lr;
@@ -35,69 +30,118 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
-
-
-
         });
-
     }
-    public void my_add_click(View v)
-    {
+
+    public boolean isEmptyInput() {
         String sa = ta.getText().toString();
         String sb = tb.getText().toString();
 
-        int a = Integer.parseInt(sa);
-        int b = Integer.parseInt(sb);
+        if (sa.isEmpty() || sb.isEmpty()) {
+            lr.setText("Пустые строки!!!");
+            return true;
+        }
+        return false;
+    }
 
-        int c = a + b;
+    public void my_add_click(View v)
+    {
+        if (isEmptyInput()) {
+            return;
+        }
 
-        String sc = String.valueOf(c);
+        String sa = ta.getText().toString();
+        String sb = tb.getText().toString();
 
-        lr.setText(sc);
+
+        try {
+            int a = Integer.parseInt(sa);
+            int b = Integer.parseInt(sb);
+
+            int c = a + b;
+
+            String sc = String.valueOf(c);
+
+            lr.setText(sc);
+        } catch (NumberFormatException e) {
+            lr.setText("Ошибка в числах");
+        }
     }
 
     public void my_sub_click(View v)
     {
+        if (isEmptyInput()) {
+            return;
+        }
+
         String sa = ta.getText().toString();
         String sb = tb.getText().toString();
 
-        int a = Integer.parseInt(sa);
-        int b = Integer.parseInt(sb);
 
-        int c = a - b;
+        try {
+            int a = Integer.parseInt(sa);
+            int b = Integer.parseInt(sb);
 
-        String sc = String.valueOf(c);
+            int c = a - b;
 
-        lr.setText(sc);
+            String sc = String.valueOf(c);
+
+            lr.setText(sc);
+        } catch (NumberFormatException e) {
+            lr.setText("Ошибка в числах");
+        }
     }
 
     public void my_mul_click(View v)
     {
+        if (isEmptyInput()) {
+            return;
+        }
+
         String sa = ta.getText().toString();
         String sb = tb.getText().toString();
 
-        int a = Integer.parseInt(sa);
-        int b = Integer.parseInt(sb);
 
-        int c = a * b;
+        try {
+            int a = Integer.parseInt(sa);
+            int b = Integer.parseInt(sb);
 
-        String sc = String.valueOf(c);
+            int c = a * b;
 
-        lr.setText(sc);
+            String sc = String.valueOf(c);
+
+            lr.setText(sc);
+        } catch (NumberFormatException e) {
+            lr.setText("Ошибка в числах");
+        }
     }
 
     public void my_div_click(View v)
     {
+        if (isEmptyInput()) {
+            return;
+        }
+
         String sa = ta.getText().toString();
         String sb = tb.getText().toString();
 
-        int a = Integer.parseInt(sa);
-        int b = Integer.parseInt(sb);
 
-        int c = a / b;
+        try {
+            int a = Integer.parseInt(sa);
+            int b = Integer.parseInt(sb);
 
-        String sc = String.valueOf(c);
+            if (b == 0) {
+                lr.setText("Деление на ноль!");
+                return;
+            }
 
-        lr.setText(sc);
+            int c = a / b;
+
+            String sc = String.valueOf(c);
+
+            lr.setText(sc);
+        } catch (NumberFormatException e) {
+            lr.setText("Ошибка в числах");
+        }
     }
 }
