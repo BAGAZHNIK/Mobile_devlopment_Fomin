@@ -7,4 +7,10 @@
     <string name="info_result">Result</string>
     <string name="info_value_a">Value A:</string>
     <string name="info_value_b">Value B:</string>
+    <string name="act_sin">Sin</string>
+    <string name="act_cos">Cos</string>
+    <string name="act_tan">Tan</string>
+    <string name="info_value_c">Value C:</string>
+    <string name="act_sqrt">Sqrt</string>
+    <string name="act_pow">Pow</string>
 </resources>
